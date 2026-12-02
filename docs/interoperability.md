@@ -1,15 +1,32 @@
 # Interoperability
 
-What DB2CRUD reads from the other apps of the suite and what it leaves for them. Everything is a file: no app calls another.
+What DB2CRUD reads from the other apps of the suite and what it leaves for them. Everything is a file, except the project Model2DB hands over in the browser (below): no app calls another.
 
 | Direction | File | Format | Who writes it | Who reads it |
 |---|---|---|---|---|
 | In | `*.model2db.json` | `model2db-project` | Model2DB | DB2CRUD (`core/interop/model2db/`) |
+| In (web) | `sessionStorage['db2crud.incoming']` | `db-handoff` | Model2DB's "Continue in DB2CRUD" | DB2CRUD (`core/interop/model2db/handoff.ts`) |
 | In | ORM code or SQL DDL | as each ORM or engine writes it | Model2DB, the user's project, `pg_dump`, `mysqldump` | DB2CRUD (`core/importers/orm/`, `core/importers/ddl/`) |
 | In (application models) | `*.mapper.json` | `mapper-project` | Mapper | DB2CRUD (`core/interop/mapper/`) |
 | Out | `crud-contract.json` | `crud-contract` | DB2CRUD, in every generated project | CRUD2Controller |
 
 Whatever the input, DB2CRUD reads it into one physical schema (`db-schema`, `core/schema/types.ts`); see `design.md` for that format.
+
+## `db-handoff` (version 1)
+
+Model2DB's "Continue in DB2CRUD" (web) leaves the project in `sessionStorage['db2crud.incoming']` and opens DB2CRUD in the same tab, following personal_web_style `patterns/tool-continuity.md`. The project never travels in the URL: it can be large and would stay in the browser history.
+
+```json
+{
+  "format": "db-handoff",
+  "version": 1,
+  "from": "model2db",
+  "fileName": "shop.model2db.json",
+  "project": { "format": "model2db-project", "version": 1, "...": "the project, as Model2DB saves it" }
+}
+```
+
+DB2CRUD reads it once, when the page opens, and removes it. A handoff with another format, version or sender, a `project` that is not a `model2db-project`, or more than 4 MB is ignored. The project goes into the database input as if it had been opened as a file, with the line "Project received from Model2DB.", and is read and validated like any other project: if it cannot be read, the database pane says why. `fileName` is optional, and a name that is not a plain file name is replaced by `project.model2db.json`.
 
 ## `mapper-project` (version 1)
 

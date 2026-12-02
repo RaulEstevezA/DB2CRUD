@@ -6,6 +6,7 @@ Notable changes to DB2CRUD, the web and the desktop version together. The format
 
 ### Added
 
+- Web: opens the project Model2DB sends with its "Continue in DB2CRUD" (`db-handoff` in `sessionStorage`), as if it had been opened as a file, with the line "Project received from Model2DB." and straight to its design.
 - Web: the fade of the website: the page fades in and out when you come from or go to the website or another tool, with the header and the footer kept still; changing the language fades the same way; and the folded lists open and close smoothly. With reduced motion everything is instant.
 
 ## [0.2.0] - 2026-11-28
