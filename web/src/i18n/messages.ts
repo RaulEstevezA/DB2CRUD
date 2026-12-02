@@ -114,6 +114,7 @@ const en = {
       noTables:
         'The code declares no table: a SQLAlchemy class needs its __tablename__, a SQLModel one table=True, a Django or Tortoise one Model, a Prisma schema a model block, a TypeORM class @Entity(), Sequelize models Model.init() or sequelize.define(), a Drizzle schema pgTable(), mysqlTable() or sqliteTable(), a JPA class @Entity, an EF Core model a DbContext with its DbSet<…>, a Doctrine class #[ORM\\Entity], Eloquent the migrations with Schema::create, SQL DDL a CREATE TABLE, Mongoose a model(), a Spring Data MongoDB class @Document, Beanie a Document class, and MongoDB a createCollection() with its validator.',
     })[error],
+  receivedFrom: (tool: string) => `Project received from ${tool}.`,
   databaseSummary: (source: string, dialect: string | null, tables: number, columns: number) =>
     `${source} · ${dialect ?? 'any database'} · ${en$(tables)} ${plural(tables, 'table', 'tables')} · ${en$(columns)} ${plural(columns, 'column', 'columns')}`,
   // Design pane
@@ -459,6 +460,7 @@ const es: Messages = {
       noTables:
         'El código no declara ninguna tabla: una clase de SQLAlchemy necesita su __tablename__; una de SQLModel, table=True, una de Django o Tortoise, Model; un schema de Prisma, un bloque model, una clase de TypeORM, @Entity(), los modelos de Sequelize, Model.init() o sequelize.define(), un schema de Drizzle, pgTable(), mysqlTable() o sqliteTable(), una clase JPA, @Entity, un modelo de EF Core, un DbContext con sus DbSet<…>, una clase de Doctrine, #[ORM\\Entity]; Eloquent, las migraciones con Schema::create, el DDL de SQL, un CREATE TABLE; Mongoose, un model(), una clase de Spring Data MongoDB, @Document; Beanie, una clase Document, y MongoDB, un createCollection() con su validador.',
     })[error],
+  receivedFrom: (tool) => `Proyecto recibido de ${tool}.`,
   databaseSummary: (source, dialect, tables, columns) =>
     `${source} · ${dialect ?? 'cualquier base de datos'} · ${es$(tables)} ${plural(tables, 'tabla', 'tablas')} · ${es$(columns)} ${plural(columns, 'columna', 'columnas')}`,
   undo: 'Deshacer',

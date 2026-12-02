@@ -2,6 +2,7 @@
  * The page: header, presentation, the workspace (database, CRUD design, project) and the links of the suite.
  */
 import { useDeferredValue, useMemo, useState } from 'react'
+import { takeAtStart } from './app/incoming.ts'
 import { EMPTY_INPUT, readDatabase, readModels, type InputState } from './app/workspace.ts'
 import type { WorkspacePart } from './app/workspaceParts.ts'
 import { DatabasePane } from './components/database/DatabasePane.tsx'
@@ -32,9 +33,14 @@ import './App.css'
 /** The whole tool, in a single screen (personal_web_style `layouts/tool-page.md`). */
 function App() {
   const { t } = useI18n()
-  const [input, setInput] = useState<InputState>(EMPTY_INPUT)
+  // A project sent by Model2DB opens as if it had been opened as a file
+  const [input, setInput] = useState<InputState>(() => takeAtStart() ?? EMPTY_INPUT)
   const [models, setModels] = useState<InputState>(EMPTY_INPUT)
-  const [part, setPart] = useState<WorkspacePart>('database')
+  // Straight to its design, unless it cannot be read: then the database pane says why
+  const [part, setPart] = useState<WorkspacePart>(() => {
+    const received = takeAtStart()
+    return received && readDatabase(received)?.ok ? 'design' : 'database'
+  })
   // The settings are a preference, kept in this browser; the database never is
   const [stored, setStored] = useStoredState<ProjectSettings>('db2crud.settings', () => DEFAULT_SETTINGS)
 

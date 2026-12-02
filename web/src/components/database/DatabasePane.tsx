@@ -112,6 +112,7 @@ export function DatabasePane({ input, read, onChange, models, modelsRead, onMode
   else
     status = (
       <div className="input-status input-status--ok">
+        {input.receivedFrom && <span className="input-status__received">{t.receivedFrom(input.receivedFrom)} </span>}
         {t.databaseSummary(sourceLabel(read.schema), read.schema.dialect, read.schema.tables.length, columnCount(read.schema))}
         {read.schema.notes.length > 0 && (
           <details className="input-status__notes">

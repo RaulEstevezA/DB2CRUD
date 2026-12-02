@@ -15,6 +15,8 @@ export interface InputState {
   text: string
   /** File name it was opened from */
   fileName?: string
+  /** Tool that sent it (Model2DB's "Continue in DB2CRUD"), shown until the input is edited */
+  receivedFrom?: string
 }
 
 export const EMPTY_INPUT: InputState = { text: '' }
